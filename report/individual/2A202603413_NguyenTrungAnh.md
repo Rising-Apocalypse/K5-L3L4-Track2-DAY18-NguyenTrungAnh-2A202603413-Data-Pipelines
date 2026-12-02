@@ -8,7 +8,7 @@ Bản dự thảo có AI hỗ trợ tổng hợp từ code và các lượt ch�
 - MSSV: 2A202603413
 - Lớp: L3
 - Repo bài nộp: https://github.com/Rising-Apocalypse/K5-L3L4-Track2-DAY18-NguyenTrungAnh-2A202603413-Data-Pipelines
-- Commit nền khi kiểm chứng: `a48b062756478b15f392eddf489dfef4789abcc8`. Code, báo cáo và log hiện là thay đổi trong working tree; chưa có commit nộp cuối cùng.
+- Commit được nộp: `bdc2c2675ad75cb979e86e378d234bc3c86cf45a` (code M1–M5, log trong `lab/results` và báo cáo). Commit nền của đề: `a48b062756478b15f392eddf489dfef4789abcc8`. Commit sau đó chỉ cập nhật dòng này trong báo cáo.
 - Môi trường thực tế: Python 3.15.2, macOS 27.2.1, ARM64, pytest 8.4.2, môi trường ảo `.venv`.
 - Thời điểm thu thập bằng chứng: 17:24 GMT+7, ngày 02/12/2026.
 
