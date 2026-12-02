@@ -1,0 +1,142 @@
+{
+  "generated_at": "2026-12-02T17:24:09.769541+07:00",
+  "python": "3.15.2",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "pytest": "8.4.2",
+  "base_commit": "a48b062756478b15f392eddf489dfef4789abcc8",
+  "template_sha256": "1064f640ee63285f8e0225a68d9072e0113069ae8e784c30cfedb378625180e5",
+  "M1": {
+    "batch_shipment_ids": [
+      "LX-1001",
+      "LX-1002",
+      "LX-1003",
+      "LX-1004",
+      "LX-1005",
+      "LX-1006",
+      "LX-1007",
+      "LX-1008",
+      "LX-HOP-001"
+    ],
+    "batch_saw_delete": false,
+    "batch_saw_intermediate_failed": false,
+    "cdc_delete_events": [
+      {
+        "key": "LX-DEL-001",
+        "value": {
+          "op": "d",
+          "lsn": 14,
+          "ts_ms": 1764658140000,
+          "before": {
+            "cod_amount_vnd": 1500000,
+            "depot_id": "HN-CG",
+            "shipment_id": "LX-DEL-001",
+            "status": "CREATED",
+            "updated_at_ms": 1764657900000
+          },
+          "after": null,
+          "source": {
+            "db": "logix_ops",
+            "table": "cod_shipments"
+          }
+        }
+      }
+    ],
+    "tombstone_events": [
+      {
+        "key": "LX-DEL-001",
+        "value": null
+      }
+    ],
+    "cdc_hop_statuses": [
+      "CREATED",
+      "IN_TRANSIT",
+      "DELIVERY_FAILED",
+      "COD_COLLECTED"
+    ]
+  },
+  "M2": {
+    "committed": true,
+    "orders": 1,
+    "outbox": 1,
+    "routed_message": {
+      "topic": "logix.outbox.event.Shipment",
+      "partition": 1,
+      "offset": 0,
+      "key": "LX-OBX-01",
+      "value": {
+        "cod_amount_vnd": 620000,
+        "depot_id": "HN-CG",
+        "shipment_id": "LX-OBX-01",
+        "status": "CREATED"
+      },
+      "headers": {
+        "event_id": "evt-obx-01",
+        "event_type": "ShipmentCreated"
+      }
+    },
+    "injected_error": "Injected failure after writing order LX-OBX-01 and before outbox insert",
+    "rollback_orders": 0,
+    "rollback_outbox": 0
+  },
+  "M3": {
+    "golden_count": 5,
+    "golden_total_cod_vnd": 2650000,
+    "golden_sha256": "f5f296713454475e004e49ab7498628792136ceb80a7d33386b326610398fa56",
+    "merge_count": 5,
+    "merge_total_cod_vnd": 2650000,
+    "merge_sha256": "f5f296713454475e004e49ab7498628792136ceb80a7d33386b326610398fa56",
+    "merge_matches_golden": true,
+    "append_count": 16,
+    "append_total_cod_vnd": 10900000,
+    "append_sha256": "dee53df504e0ee3aac0a9cf1693b59cbd8e6546148a0b3c4fa2dfb324e94b65b",
+    "append_corrupted": true,
+    "append_baseline_count": 12,
+    "append_baseline_total_cod_vnd": 7850000,
+    "append_baseline_sha256": "36500a95a427a657bf933683aac3d732066c0058c726718eccfc95d3eb9b17a9",
+    "replay_extra_rows": 4
+  },
+  "M4": {
+    "lag_while_paused_bytes": 50918,
+    "alert_triggered": true,
+    "lag_after_heartbeat_bytes": 0,
+    "retained_wal_after_drop_bytes": 0
+  },
+  "M5": {
+    "v1_baseline": {
+      "compatible": true,
+      "registered_version": 1,
+      "breaking_fields": [],
+      "reasons": [
+        "No previous schema for 'logix.public.cod_shipments-value'; registered as baseline"
+      ]
+    },
+    "v2_additive_with_default": {
+      "compatible": true,
+      "registered_version": 2,
+      "breaking_fields": [],
+      "reasons": [
+        "BACKWARD compatible: only additive fields with defaults"
+      ]
+    },
+    "v3_breaking_required_no_default": {
+      "compatible": false,
+      "registered_version": null,
+      "breaking_fields": [
+        "customs_clearance_code"
+      ],
+      "reasons": [
+        "New required field 'customs_clearance_code' has no default; old records cannot be read"
+      ]
+    },
+    "v4_breaking_type_change": {
+      "compatible": false,
+      "registered_version": null,
+      "breaking_fields": [
+        "cod_amount_vnd"
+      ],
+      "reasons": [
+        "Field 'cod_amount_vnd' changed type from 'int' to 'string'"
+      ]
+    }
+  }
+}
